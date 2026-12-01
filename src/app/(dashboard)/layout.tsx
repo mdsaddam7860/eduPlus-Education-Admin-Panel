@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -46,7 +46,10 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { CommandSearchDialog } from "@/components/layout/command-search-dialog";
-import { ChangePasswordDialog, EditProfileDialog } from "@/components/layout/account-dialogs";
+import {
+  ChangePasswordDialog,
+  EditProfileDialog,
+} from "@/components/layout/account-dialogs";
 
 interface NavItem {
   label: string;
@@ -69,14 +72,35 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Gate Check-In", href: "/gate", icon: QrCode },
   { label: "Fees", href: "/fees", icon: Wallet },
   { label: "Notices", href: "/notices", icon: Bell },
-  { label: "Admin Users", href: "/users", icon: ShieldCheck, superAdminOnly: true },
-  { label: "Settings", href: "/settings", icon: Settings, superAdminOnly: true },
+  {
+    label: "Admin Users",
+    href: "/users",
+    icon: ShieldCheck,
+    superAdminOnly: true,
+  },
+  {
+    label: "Settings",
+    href: "/settings",
+    icon: Settings,
+    superAdminOnly: true,
+  },
 ];
 
-export default function DashboardShellLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardShellLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const router = useRouter();
-  const { config, user, logout, isSuperAdmin, canWriteStudentsFees, canWriteAcademics } = useApp();
+  const {
+    config,
+    user,
+    logout,
+    isSuperAdmin,
+    canWriteStudentsFees,
+    canWriteAcademics,
+  } = useApp();
 
   const [collapsed, setCollapsed] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -85,7 +109,10 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
   const [passwordOpen, setPasswordOpen] = useState(false);
 
   useEffect(() => {
-    setIsMac(typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform));
+    setIsMac(
+      typeof navigator !== "undefined" &&
+        /Mac|iPhone|iPad/.test(navigator.platform)
+    );
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -96,7 +123,9 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const visibleNav = NAV_ITEMS.filter((item) => !item.superAdminOnly || isSuperAdmin);
+  const visibleNav = NAV_ITEMS.filter(
+    (item) => !item.superAdminOnly || isSuperAdmin
+  );
   const logoUrl = resolveAssetUrl(config.branding.lightLogoUrl);
 
   return (
@@ -108,7 +137,10 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
         )}
       >
         <div className="flex h-16 items-center justify-between px-4">
-          <Link href="/dashboard" className="flex items-center gap-2.5 overflow-hidden">
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-2.5 overflow-hidden"
+          >
             {logoUrl ? (
               <img
                 src={logoUrl}
@@ -146,7 +178,8 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
             const Icon = item.icon;
             const active =
               pathname === item.href ||
-              (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+              (item.href !== "/dashboard" &&
+                pathname.startsWith(`${item.href}/`));
             return (
               <Link
                 key={item.href}
@@ -170,7 +203,9 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
         {!collapsed && user && (
           <div className="border-t border-gray-100 p-4">
             <div className="rounded-xl bg-gray-50/90 px-3 py-2.5">
-              <p className="truncate text-xs font-semibold text-gray-800">{user.name}</p>
+              <p className="truncate text-xs font-semibold text-gray-800">
+                {user.name}
+              </p>
               <div className="mt-1 flex items-center justify-between">
                 <Badge variant="default" className="text-[10px] px-2 py-0">
                   {user.role.replace("_", " ")}
@@ -195,7 +230,9 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
           >
             <span className="flex items-center gap-2.5 truncate">
               <Search className="h-4 w-4 text-gray-400" />
-              <span className="truncate">Search students, batches, receipts...</span>
+              <span className="truncate">
+                Search students, batches, receipts...
+              </span>
             </span>
             <kbd className="rounded-md border border-gray-200 bg-white px-2 py-0.5 font-mono-code text-[11px] font-medium text-gray-500">
               {isMac ? "⌘K" : "Ctrl+K"}
@@ -221,19 +258,27 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
                 <DropdownMenuSeparator />
                 {canWriteStudentsFees && (
                   <>
-                    <DropdownMenuItem onClick={() => router.push("/students?action=add")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/students?action=add")}
+                    >
                       <UserPlus className="h-4 w-4 text-gray-500" />
                       Add New Student
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/enquiries?action=add")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/enquiries?action=add")}
+                    >
                       <MessageSquare className="h-4 w-4 text-gray-500" />
                       Log Enquiry Lead
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/fees?status=OVERDUE")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/fees?status=OVERDUE")}
+                    >
                       <IndianRupee className="h-4 w-4 text-gray-500" />
                       Collect Fee
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/notices?action=add")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/notices?action=add")}
+                    >
                       <Megaphone className="h-4 w-4 text-gray-500" />
                       Publish Notice
                     </DropdownMenuItem>
@@ -241,23 +286,33 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
                 )}
                 {canWriteAcademics && (
                   <>
-                    <DropdownMenuItem onClick={() => router.push("/attendance")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/attendance")}
+                    >
                       <ClipboardCheck className="h-4 w-4 text-gray-500" />
                       Mark Attendance
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/exams?action=add")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/exams?action=add")}
+                    >
                       <FileText className="h-4 w-4 text-gray-500" />
                       Create Exam
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/materials?upload=1")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/materials?upload=1")}
+                    >
                       <FileUp className="h-4 w-4 text-gray-500" />
                       Upload Study Material
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/videos?action=add")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/videos?action=add")}
+                    >
                       <PlayCircle className="h-4 w-4 text-gray-500" />
                       Add Video Lecture
                     </DropdownMenuItem>
-                    <DropdownMenuItem onClick={() => router.push("/assignments?action=add")}>
+                    <DropdownMenuItem
+                      onClick={() => router.push("/assignments?action=add")}
+                    >
                       <ClipboardList className="h-4 w-4 text-gray-500" />
                       Create Assignment
                     </DropdownMenuItem>
@@ -290,8 +345,12 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <div className="px-3 py-2">
-                  <p className="text-sm font-semibold text-gray-900">{user?.name || "Admin"}</p>
-                  <p className="truncate text-xs text-gray-500">{user?.email}</p>
+                  <p className="text-sm font-semibold text-gray-900">
+                    {user?.name || "Admin"}
+                  </p>
+                  <p className="truncate text-xs text-gray-500">
+                    {user?.email}
+                  </p>
                 </div>
                 <DropdownMenuSeparator />
                 <DropdownMenuItem onClick={() => setProfileOpen(true)}>
@@ -316,13 +375,24 @@ export default function DashboardShellLayout({ children }: { children: React.Rea
         </header>
 
         <main className="mx-auto w-full max-w-[1440px] flex-1 px-6 py-7">
-          {children}
+          <Suspense
+            fallback={
+              <div className="py-12 text-center text-sm text-gray-400">
+                Loading...
+              </div>
+            }
+          >
+            {children}
+          </Suspense>
         </main>
       </div>
 
       <CommandSearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
       <EditProfileDialog open={profileOpen} onOpenChange={setProfileOpen} />
-      <ChangePasswordDialog open={passwordOpen} onOpenChange={setPasswordOpen} />
+      <ChangePasswordDialog
+        open={passwordOpen}
+        onOpenChange={setPasswordOpen}
+      />
     </div>
   );
 }
