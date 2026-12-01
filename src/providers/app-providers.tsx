@@ -1,7 +1,11 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { QueryClient, QueryClientProvider, useQuery } from "@tanstack/react-query";
+import {
+  QueryClient,
+  QueryClientProvider,
+  useQuery,
+} from "@tanstack/react-query";
 import { Toaster } from "sonner";
 import { apiClient } from "@/lib/api-client";
 import {
@@ -13,7 +17,12 @@ import {
   saveTokens,
   setAuthCookie,
 } from "@/lib/auth-storage";
-import type { AdminRole, AdminUser, AuthResponse, PublicConfig } from "@/types/api";
+import type {
+  AdminRole,
+  AdminUser,
+  AuthResponse,
+  PublicConfig,
+} from "@/types/api";
 
 const DEFAULT_CONFIG: PublicConfig = {
   branding: {
@@ -57,7 +66,16 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | null>(null);
 
 function AppStateProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<AdminUser | null>(() => getCachedUser<AdminUser>());
+  const [user, setUser] = useState<AdminUser | null>(null);
+
+  useEffect(() => {
+    const cached = getCachedUser<AdminUser>();
+    if (cached) {
+      setUser(cached);
+    }
+    void refreshProfile();
+  }, []);
+
   const [isLoadingUser, setIsLoadingUser] = useState<boolean>(true);
   const [brandPreview, setBrandPreview] = useState<string | null>(null);
 
@@ -72,10 +90,14 @@ function AppStateProvider({ children }: { children: React.ReactNode }) {
   });
 
   const config = remoteConfig ?? DEFAULT_CONFIG;
-  const activeColor = brandPreview || config.branding.primaryBrandColor || "#4F46E5";
+  const activeColor =
+    brandPreview || config.branding.primaryBrandColor || "#4F46E5";
 
   useEffect(() => {
-    document.documentElement.style.setProperty("--color-brand-primary", activeColor);
+    document.documentElement.style.setProperty(
+      "--color-brand-primary",
+      activeColor
+    );
   }, [activeColor]);
 
   const refreshProfile = async () => {
@@ -103,7 +125,10 @@ function AppStateProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = async (email: string, password: string) => {
-    const res = await apiClient.post<AuthResponse>("/admin/auth/login", { email, password });
+    const res = await apiClient.post<AuthResponse>("/admin/auth/login", {
+      email,
+      password,
+    });
     saveTokens(res.data.accessToken, res.data.refreshToken);
     saveCachedUser(res.data.admin);
     setUser(res.data.admin);
@@ -128,7 +153,8 @@ function AppStateProvider({ children }: { children: React.ReactNode }) {
   const isSuperAdmin = role === "SUPER_ADMIN";
   const canWriteStudentsFees = role === "SUPER_ADMIN" || role === "STAFF";
   const canWriteAcademics = role === "SUPER_ADMIN" || role === "FACULTY";
-  const hasRole = (...roles: AdminRole[]) => (role ? roles.includes(role) : false);
+  const hasRole = (...roles: AdminRole[]) =>
+    role ? roles.includes(role) : false;
 
   return (
     <AppContext.Provider
