@@ -42,7 +42,7 @@ const SETTINGS_TABS: Array<{
   { key: "branding", label: "Branding & White-Label", icon: Palette },
   { key: "auth", label: "Auth & Security", icon: ShieldCheck },
   { key: "payments", label: "Payment Gateways", icon: CreditCard },
-  { key: "live-classes", label: "Live Classes (Zoom)", icon: Video },
+  { key: "live-classes", label: "Integrations · Zoom", icon: Video },
   { key: "infrastructure", label: "System Health", icon: Activity },
   { key: "communications", label: "Communication & SMTP", icon: Mail },
   { key: "modules", label: "Feature Toggles", icon: Sliders },

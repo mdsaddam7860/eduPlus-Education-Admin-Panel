@@ -119,6 +119,14 @@ export type SessionStatus = "SCHEDULED" | "LIVE" | "COMPLETED" | "CANCELLED";
 
 export type MeetingProvider = "ZOOM" | "MEET" | "YOUTUBE_LIVE" | "CUSTOM";
 
+export interface ZoomMeetingDetails {
+  meetingNumber: string;
+  passcode?: string | null;
+  joinUrl: string;
+  startUrl?: string | null;
+  hostEmail?: string | null;
+}
+
 export interface BatchSession {
   id: string;
   batchId: string;
@@ -133,6 +141,17 @@ export interface BatchSession {
   status: SessionStatus;
   meetingUrl?: string | null;
   meetingProvider?: MeetingProvider | null;
+  meetingNumber?: string | null;
+  meetingPasscode?: string | null;
+  zoomMeeting?: ZoomMeetingDetails | null;
+}
+
+export interface ZoomIntegrationStatus {
+  connected: boolean;
+  hostEmail?: string | null;
+  accountId?: string | null;
+  error?: string | null;
+  code?: string | null;
 }
 
 export interface StudentListItem {
