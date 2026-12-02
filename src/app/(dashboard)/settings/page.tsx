@@ -68,7 +68,8 @@ export default function SettingsPage() {
           Super Admin Access Required
         </h2>
         <p className="mt-1 text-sm text-gray-500">
-          Institute configuration, payment credentials, and system health are restricted to Super Admins.
+          Institute configuration, payment credentials, and system health are
+          restricted to Super Admins.
         </p>
       </div>
     );
@@ -81,12 +82,13 @@ export default function SettingsPage() {
           Settings &amp; Configuration Hub
         </h1>
         <p className="mt-0.5 text-sm text-gray-500">
-          Configure white-label branding, authentication, Razorpay, Zoom live classes, and feature flags.
+          Configure white-label branding, authentication, Razorpay, Zoom live
+          classes, and feature flags.
         </p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <nav className="space-y-1 lg:col-span-3">
+        <nav className="flex gap-1.5 overflow-x-auto pb-2 lg:col-span-3 lg:flex-col lg:space-y-1 lg:gap-0 lg:overflow-visible lg:pb-0">
           {SETTINGS_TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.key;
@@ -95,7 +97,7 @@ export default function SettingsPage() {
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-all cursor-pointer ${
+                className={`flex shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl px-3.5 py-2.5 text-left text-sm font-medium transition-all cursor-pointer lg:w-full ${
                   active
                     ? "bg-white text-[var(--color-brand-primary)] shadow-xs font-semibold"
                     : "text-gray-600 hover:bg-white/60 hover:text-gray-900"
