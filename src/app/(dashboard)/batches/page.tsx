@@ -83,9 +83,15 @@ const sessionSchema = z.object({
   faculty: z.string().optional(),
   startTime: z.string().min(1, "Start date & time required"),
   endTime: z.string().min(1, "End date & time required"),
-  status: z.enum(["SCHEDULED", "COMPLETED", "CANCELLED"]),
+  status: z.enum([
+    "SCHEDULED",
+    "LIVE",
+    "ONGOING",
+    "COMPLETED",
+    "CANCELLED",
+    "RESCHEDULED",
+  ]),
 });
-
 type SessionFormValues = z.infer<typeof sessionSchema>;
 
 function toLocalDatetimeInput(date: Date): string {
@@ -98,6 +104,23 @@ type PendingZoomDeleteAction =
   | { kind: "CANCEL"; values: SessionFormValues }
   | { kind: "DELETE_SESSION"; session: BatchSession };
 
+function getSessionStatusVariant(
+  status: SessionStatus
+): "default" | "success" | "warning" | "danger" | "neutral" {
+  switch (status) {
+    case "LIVE":
+    case "ONGOING":
+      return "default";
+    case "COMPLETED":
+      return "success";
+    case "RESCHEDULED":
+      return "warning";
+    case "CANCELLED":
+      return "danger";
+    default:
+      return "neutral";
+  }
+}
 export default function BatchesPage() {
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
@@ -384,7 +407,7 @@ export default function BatchesPage() {
         faculty: sess.faculty || "",
         startTime: toLocalDatetimeInput(new Date(sess.startTime)),
         endTime: toLocalDatetimeInput(new Date(sess.endTime)),
-        status: sess.status === "LIVE" ? "SCHEDULED" : sess.status,
+        status: sess.status,
       });
     } else {
       setEditingSession(null);
@@ -603,15 +626,7 @@ export default function BatchesPage() {
                           </a>
                         </Button>
                       )}
-                      <Badge
-                        variant={
-                          sess.status === "CANCELLED"
-                            ? "danger"
-                            : sess.status === "COMPLETED"
-                            ? "success"
-                            : "neutral"
-                        }
-                      >
+                      <Badge variant={getSessionStatusVariant(sess.status)}>
                         {sess.status}
                       </Badge>
                       {canWriteAcademics && (
@@ -774,10 +789,7 @@ export default function BatchesPage() {
                   <Select
                     value={sessionForm.watch("status")}
                     onValueChange={(v) =>
-                      sessionForm.setValue(
-                        "status",
-                        v as "SCHEDULED" | "COMPLETED" | "CANCELLED"
-                      )
+                      sessionForm.setValue("status", v as SessionStatus)
                     }
                   >
                     <SelectTrigger>
@@ -785,8 +797,11 @@ export default function BatchesPage() {
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="SCHEDULED">Scheduled</SelectItem>
+                      <SelectItem value="LIVE">Live</SelectItem>
+                      <SelectItem value="ONGOING">Ongoing</SelectItem>
                       <SelectItem value="COMPLETED">Completed</SelectItem>
                       <SelectItem value="CANCELLED">Cancelled</SelectItem>
+                      <SelectItem value="RESCHEDULED">Rescheduled</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

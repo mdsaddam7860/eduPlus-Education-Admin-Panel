@@ -115,7 +115,13 @@ export interface Batch {
 }
 
 export type SessionType = "CLASS" | "STUDY_SPRINT" | "TEST";
-export type SessionStatus = "SCHEDULED" | "LIVE" | "COMPLETED" | "CANCELLED";
+export type SessionStatus =
+  | "SCHEDULED"
+  | "LIVE"
+  | "ONGOING"
+  | "COMPLETED"
+  | "CANCELLED"
+  | "RESCHEDULED";
 
 export type MeetingProvider = "ZOOM" | "MEET" | "YOUTUBE_LIVE" | "CUSTOM";
 
