@@ -9,6 +9,19 @@ export const apiClient = axios.create({
   timeout: 30000,
 });
 
+const LANG_KEY = "edupulse_admin_lang";
+export type AdminLanguage = "en" | "hi";
+
+export function getAdminLanguage(): AdminLanguage {
+  if (typeof window === "undefined") return "en";
+  return window.localStorage.getItem(LANG_KEY) === "hi" ? "hi" : "en";
+}
+
+export function setAdminLanguage(lang: AdminLanguage) {
+  if (typeof window === "undefined") return;
+  window.localStorage.setItem(LANG_KEY, lang);
+}
+
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
 }

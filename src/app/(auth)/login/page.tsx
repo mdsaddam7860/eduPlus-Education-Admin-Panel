@@ -5,7 +5,14 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { GraduationCap, Lock, Mail, Eye, EyeOff, ArrowRight } from "lucide-react";
+import {
+  GraduationCap,
+  Lock,
+  Mail,
+  Eye,
+  EyeOff,
+  ArrowRight,
+} from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "@/providers/app-providers";
 import { getApiErrorMessage } from "@/lib/api-client";
@@ -108,15 +115,25 @@ export default function AdminLoginPage() {
                   className="absolute right-3 top-2.5 rounded-md p-0.5 text-gray-400 hover:text-gray-600"
                   aria-label="Toggle password visibility"
                 >
-                  {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  {showPassword ? (
+                    <EyeOff className="h-4 w-4" />
+                  ) : (
+                    <Eye className="h-4 w-4" />
+                  )}
                 </button>
               </div>
               {errors.password && (
-                <p className="text-xs text-rose-600">{errors.password.message}</p>
+                <p className="text-xs text-rose-600">
+                  {errors.password.message}
+                </p>
               )}
             </div>
 
-            <Button type="submit" className="w-full h-11" disabled={isSubmitting}>
+            <Button
+              type="submit"
+              className="w-full h-11"
+              disabled={isSubmitting}
+            >
               {isSubmitting ? "Signing in..." : "Sign In"}
               <ArrowRight className="h-4 w-4" />
             </Button>
@@ -125,7 +142,9 @@ export default function AdminLoginPage() {
 
         <p className="mt-6 text-center text-xs text-gray-400">
           {config.branding.instituteEmail || "support@edupulse.in"}
-          {config.branding.institutePhone ? ` · ${config.branding.institutePhone}` : ""}
+          {config.branding.institutePhone
+            ? ` · ${config.branding.institutePhone}`
+            : ""}
         </p>
       </div>
     </div>

@@ -1,3 +1,13 @@
+
+
+export function formatINRFromPaise(paise: number | null | undefined): string {
+  const rupees = Math.round((paise ?? 0) / 100);
+  return new Intl.NumberFormat("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 0,
+  }).format(rupees);
+}
 export function formatINR(paise: number | null | undefined, compact = false): string {
   const value = (paise ?? 0) / 100;
   if (compact) {

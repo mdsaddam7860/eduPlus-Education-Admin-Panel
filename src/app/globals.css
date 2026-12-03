@@ -1,48 +1,77 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --color-brand-primary: #4f46e5;
-  --color-brand-primary-soft: color-mix(
-    in srgb,
-    var(--color-brand-primary) 10%,
-    transparent
-  );
-  --color-brand-primary-hover: color-mix(
-    in srgb,
-    var(--color-brand-primary) 88%,
-    black
-  );
+  /* Brand Tokens (dynamically overridden from /public/config) */
+  --color-brand-primary: #1D4ED8;
+  --color-brand-primary-soft: #EFF6FF;
+  --color-brand-secondary: #D97706;
+  --color-brand-secondary-soft: #FFFBEB;
+
+  /* Flat Light Surfaces */
+  --surface-canvas: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --surface-subtle: #F1F5F9;
+  --border-hairline: #E2E8F0;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  /* Semantic Flat State Colors */
+  --state-success: #15803D;
+  --state-success-soft: #F0FDF4;
+  --state-warning: #D97706;
+  --state-warning-soft: #FFFBEB;
+  --state-danger: #DC2626;
+  --state-danger-soft: #FEF2F2;
 }
 
-@layer base {
-  body {
-    background-color: #f9fafb;
-    color: #111827;
-    font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
+.dark {
+  --color-brand-primary-soft: #1E3A5F;
+  --color-brand-secondary-soft: #451A03;
 
-  h1,
-  h2,
-  h3,
-  .font-display {
-    font-family: var(--font-jakarta), system-ui, sans-serif;
-  }
+  /* Flat Dark Surfaces (never pure #000000) */
+  --surface-canvas: #0F172A;
+  --surface-card: #1E293B;
+  --surface-subtle: #0F172A;
+  --border-hairline: #334155;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
 
-  .font-mono-code {
-    font-family: var(--font-jetbrains), monospace;
-  }
+  --state-success: #4ADE80;
+  --state-success-soft: #052E16;
+  --state-warning: #FBBF24;
+  --state-warning-soft: #451A03;
+  --state-danger: #F87171;
+  --state-danger-soft: #450A0A;
 }
 
+html,
+body {
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Strictly flat card surface — zero shadows, zero gradients */
 .card-surface {
-  background: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(17, 24, 39, 0.04);
-  border: 1px solid rgba(229, 231, 235, 0.55);
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
 }
 
+/* Crisp tabular alignment for INR paise-to-rupee amounts, ranks, dates */
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus ring across all interactive elements */
+:where(button, a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
 }
 
 .no-scrollbar::-webkit-scrollbar {

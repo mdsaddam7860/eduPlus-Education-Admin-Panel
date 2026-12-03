@@ -1,5 +1,5 @@
 "use client";
-
+import { ThemeProvider } from "@/providers/theme-provider";
 import React, { createContext, useContext, useEffect, useState } from "react";
 import {
   QueryClient,
@@ -198,11 +198,13 @@ export function AppProviders({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <AppStateProvider>
-        {children}
-        <Toaster position="top-right" richColors closeButton />
-      </AppStateProvider>
-    </QueryClientProvider>
+    <ThemeProvider>
+      <QueryClientProvider client={queryClient}>
+        <AppStateProvider>
+          {children}
+          <Toaster position="top-right" richColors closeButton />
+        </AppStateProvider>
+      </QueryClientProvider>
+    </ThemeProvider>
   );
 }

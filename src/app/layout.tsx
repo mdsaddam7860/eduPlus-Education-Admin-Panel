@@ -23,12 +23,21 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "EduPulse Admin — Institute Operations & Academic OS",
-  description: "Coaching institute administration, student 360°, fees, attendance & academic operations.",
+  description:
+    "Coaching institute administration, student 360°, fees, attendance & academic operations.",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable}`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jakarta.variable} ${jetbrains.variable}`}
+    >
       <body>
         <AppProviders>{children}</AppProviders>
       </body>

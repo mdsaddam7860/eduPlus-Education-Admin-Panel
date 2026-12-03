@@ -24,6 +24,7 @@ export interface PublicConfig {
     primaryBrandColor: string;
     customDomain: string | null;
     customDomainVerified?: boolean;
+    secondaryAccentColor?: string;
   };
   auth: {
     googleLoginEnabled: boolean;
@@ -347,6 +348,7 @@ export interface BrandingSettings {
   primaryBrandColor: string;
   customDomain: string | null;
   customDomainVerified?: boolean;
+  secondaryAccentColor?: string | null;
 }
 
 export interface AuthSettings {
